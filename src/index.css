@@ -111,12 +111,161 @@ body {
   animation: whatsapp-pulse 3s infinite;
 }
 
+/* ==========================================================================
+   Vitrine de Mini Sites (BiositesAI) — Animações CSS Puras
+   ========================================================================== */
+
+/* Ocultar barra de rolagem horizontal no carrossel */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Efeito 1: Rolagem automática de site longo (0% -> 100% vai e volta) */
+@keyframes auto-scroll-y {
+  0% {
+    background-position: 50% 0%;
+  }
+  100% {
+    background-position: 50% 100%;
+  }
+}
+
+.animate-scroll-laptop {
+  animation: auto-scroll-y 20s ease-in-out infinite alternate;
+  will-change: background-position;
+}
+
+.animate-scroll-phone {
+  animation: auto-scroll-y 14s ease-in-out infinite alternate;
+  will-change: background-position;
+}
+
+/* Efeito 2 & 5: Marquee infinito performático com transform */
+@keyframes marquee-infinite {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee-ribbon {
+  animation: marquee-infinite 24s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-mini {
+  animation: marquee-infinite 14s linear infinite;
+  will-change: transform;
+}
+
+/* Efeito 3: Cursor SVG percorrendo as 4 caixas de edição em loop de 8s */
+@keyframes editor-cursor-loop {
+  0%, 19% {
+    transform: translate3d(58%, 27%, 0);
+  }
+  25%, 44% {
+    transform: translate3d(68%, 44%, 0);
+  }
+  50%, 69% {
+    transform: translate3d(62%, 66%, 0);
+  }
+  75%, 94% {
+    transform: translate3d(60%, 84%, 0);
+  }
+  100% {
+    transform: translate3d(58%, 27%, 0);
+  }
+}
+
+/* Efeito 3: Caixas acendem (opacity 0 -> 1) apenas quando o cursor chega nelas */
+@keyframes editor-box-1 {
+  0%, 20% { opacity: 1; }
+  23%, 98% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes editor-box-2 {
+  0%, 22% { opacity: 0; }
+  25%, 45% { opacity: 1; }
+  48%, 100% { opacity: 0; }
+}
+
+@keyframes editor-box-3 {
+  0%, 47% { opacity: 0; }
+  50%, 70% { opacity: 1; }
+  73%, 100% { opacity: 0; }
+}
+
+@keyframes editor-box-4 {
+  0%, 72% { opacity: 0; }
+  75%, 95% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+.animate-editor-cursor {
+  animation: editor-cursor-loop 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform;
+}
+
+.animate-editor-box-1 {
+  animation: editor-box-1 8s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.animate-editor-box-2 {
+  animation: editor-box-2 8s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.animate-editor-box-3 {
+  animation: editor-box-3 8s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.animate-editor-box-4 {
+  animation: editor-box-4 8s ease-in-out infinite;
+  will-change: opacity;
+}
+
+/* Efeito 4: Zoom de entrada do modal (scale 0.9 -> 1, opacity 0 -> 1, 250ms) */
+@keyframes modal-phone-zoom {
+  0% {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-modal-phone-zoom {
+  animation: modal-phone-zoom 250ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .animate-whatsapp-pulse,
-  .cta-shimmer-btn:hover::after {
-    animation: none;
+  .cta-shimmer-btn:hover::after,
+  .animate-scroll-laptop,
+  .animate-scroll-phone,
+  .animate-marquee-ribbon,
+  .animate-marquee-mini,
+  .animate-editor-cursor,
+  .animate-editor-box-1,
+  .animate-editor-box-2,
+  .animate-editor-box-3,
+  .animate-editor-box-4,
+  .animate-modal-phone-zoom {
+    animation: none !important;
   }
 }

@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import Navbar from './components/Navbar';
-import Hero from './components/Hero';
+import Hero, { HeroPillars } from './components/Hero';
+import MiniSitesShowcase from './components/MiniSitesShowcase';
 import LiaChatbotSection from './components/LiaChatbotSection';
 import Benefits from './components/Benefits';
 import Steps from './components/Steps';
@@ -39,6 +40,8 @@ export default function App() {
         {/* Main Page Sections */}
         <main className="flex-1 relative z-10">
           <Hero onOpenTestModal={() => setIsTestModalOpen(true)} />
+          <MiniSitesShowcase />
+          <HeroPillars />
           <div id="agente-ia">
             <LiaChatbotSection />
           </div>

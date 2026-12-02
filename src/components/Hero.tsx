@@ -181,9 +181,17 @@ export default function Hero({ onOpenTestModal }: HeroProps) {
             </div>
           </motion.div>
         </div>
+      </div>
+    </section>
+  );
+}
 
+export function HeroPillars() {
+  return (
+    <section className="py-12 md:py-16 px-4 sm:px-6 relative bg-[#070606]">
+      <div className="container mx-auto max-w-6xl">
         {/* Refined 2x2 Bento Grid (Compact on Mobile & Desktop) */}
-        <Reveal delay={0.08} className="mt-10 sm:mt-14">
+        <Reveal delay={0.08}>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
             {bentoPillars.map(({ icon: Icon, title, text }) => (
               <div
